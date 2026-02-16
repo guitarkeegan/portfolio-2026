@@ -1,0 +1,319 @@
+---
+import { marked } from "marked";
+
+import dietTrackerMd from "../data/projects/diet-tracker.md?raw";
+import quizCreatorMd from "../data/projects/quiz-creator.md?raw";
+import chattyChaptersMd from "../data/projects/chatty-chapters.md?raw";
+
+interface Project {
+	title: string;
+	description: string;
+	tech: string[];
+	github?: string;
+	detail: string;
+}
+
+const projects: Project[] = [
+	{
+		title: "Diet Tracker",
+		description:
+			"A CLI-first nutrition tracking app with a local SQLite database. Built for fast, offline-friendly daily logging without the bloat of typical diet apps.",
+		tech: ["Go", "Clic", "SQLite"],
+		github: "https://github.com/keegananglim/diet-tracker",
+		detail: dietTrackerMd,
+	},
+	{
+		title: "Quiz Creator",
+		description:
+			"Generates quizzes from any topic using OpenAI, then exports them directly to Canvas LMS via its API. Built to save instructors hours of manual quiz authoring.",
+		tech: ["Go", "OpenAI API", "Canvas API"],
+		detail: quizCreatorMd,
+	},
+	{
+		title: "ChattyChapters",
+		description:
+			"A full-stack app that lets users have AI-powered conversations about books. Features real-time chat, persistent history, and book-specific context.",
+		tech: ["Go", "Next.js", "PostgreSQL", "OpenAI API", "Docker"],
+		detail: chattyChaptersMd,
+	},
+];
+
+const renderedDetails = projects.map((p) => marked.parse(p.detail) as string);
+---
+<section class="min-h-screen py-24 px-6 max-w-3xl mx-auto" transition:animate="slide">
+	<h2 class="text-3xl font-bold mb-8">Projects</h2>
+	<div class="grid gap-6 sm:grid-cols-2">
+		{projects.map((project, i) => (
+			<div
+				class="bg-card border border-card-border rounded-xl p-6 flex flex-col cursor-pointer hover:border-accent transition-colors"
+				data-project-index={i}
+			>
+				<div class="flex items-start justify-between mb-3">
+					<h3 class="text-xl font-semibold">{project.title}</h3>
+					{project.github && (
+						<a
+							href={project.github}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="text-muted hover:text-accent transition-colors shrink-0 ml-2"
+							aria-label={`GitHub repo for ${project.title}`}
+							data-github-link
+						>
+							<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+								<path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+							</svg>
+						</a>
+					)}
+				</div>
+				<p class="text-sm leading-relaxed opacity-80 mb-4 flex-1">{project.description}</p>
+				<div class="flex flex-wrap gap-1.5">
+					{project.tech.map((t) => (
+						<span class="bg-bg px-2 py-0.5 rounded text-xs font-medium text-muted">{t}</span>
+					))}
+				</div>
+			</div>
+		))}
+	</div>
+
+	{projects.map((project, i) => (
+		<template data-project-detail={i}>
+			<div class="modal-header flex items-start justify-between mb-4">
+				<h3 class="text-2xl font-bold">{project.title}</h3>
+				<div class="flex items-center gap-2 shrink-0 ml-3">
+					{project.github && (
+						<a
+							href={project.github}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="text-muted hover:text-accent transition-colors"
+							aria-label={`GitHub repo for ${project.title}`}
+						>
+							<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+								<path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+							</svg>
+						</a>
+					)}
+					<button class="modal-close text-muted hover:text-text transition-colors" aria-label="Close modal">
+						<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+						</svg>
+					</button>
+				</div>
+			</div>
+			<div class="flex flex-wrap gap-1.5 mb-4">
+				{project.tech.map((t) => (
+					<span class="bg-bg px-2 py-0.5 rounded text-xs font-medium text-muted">{t}</span>
+				))}
+			</div>
+			<p class="text-sm leading-relaxed opacity-80 mb-6">{project.description}</p>
+			<div class="project-detail-content" set:html={renderedDetails[i]} />
+		</template>
+	))}
+
+	<div id="project-modal"></div>
+</section>
+
+<style is:global>
+	.project-detail-content h2 {
+		font-size: 1.25rem;
+		font-weight: 700;
+		margin-top: 1.5rem;
+		margin-bottom: 0.75rem;
+	}
+	.project-detail-content h3 {
+		font-size: 1.1rem;
+		font-weight: 600;
+		margin-top: 1.25rem;
+		margin-bottom: 0.5rem;
+	}
+	.project-detail-content p {
+		font-size: 0.875rem;
+		line-height: 1.7;
+		opacity: 0.85;
+		margin-bottom: 0.75rem;
+	}
+	.project-detail-content ul {
+		list-style: disc;
+		padding-left: 1.25rem;
+		margin-bottom: 0.75rem;
+	}
+	.project-detail-content li {
+		font-size: 0.875rem;
+		line-height: 1.7;
+		opacity: 0.85;
+		margin-bottom: 0.25rem;
+	}
+	.project-detail-content strong {
+		font-weight: 600;
+	}
+	.project-detail-content code {
+		font-size: 0.8rem;
+		background: var(--color-bg);
+		padding: 0.15em 0.4em;
+		border-radius: 0.25rem;
+	}
+	.project-detail-content pre {
+		background: var(--color-bg);
+		padding: 1rem;
+		border-radius: 0.5rem;
+		overflow-x: auto;
+		margin-bottom: 0.75rem;
+	}
+	.project-detail-content pre code {
+		background: none;
+		padding: 0;
+	}
+</style>
+
+<script>
+	import { animate } from "motion";
+
+	function setup() {
+		const cards = document.querySelectorAll<HTMLElement>("[data-project-index]");
+		const modalContainer = document.getElementById("project-modal");
+		if (!modalContainer) return;
+
+		let isAnimating = false;
+
+		function openModal(card: HTMLElement, index: number) {
+			if (isAnimating) return;
+			isAnimating = true;
+
+			const template = document.querySelector<HTMLTemplateElement>(
+				`template[data-project-detail="${index}"]`
+			);
+			if (!template) { isAnimating = false; return; }
+
+			const rect = card.getBoundingClientRect();
+
+			// Create backdrop
+			const backdrop = document.createElement("div");
+			backdrop.className = "project-modal-backdrop";
+			Object.assign(backdrop.style, {
+				position: "fixed",
+				inset: "0",
+				background: "rgba(0, 0, 0, 0.5)",
+				zIndex: "50",
+				opacity: "0",
+			});
+
+			// Create expanded card
+			const expanded = document.createElement("div");
+			expanded.className = "project-modal-expanded";
+			Object.assign(expanded.style, {
+				position: "fixed",
+				zIndex: "51",
+				background: "var(--color-card)",
+				border: "1px solid var(--color-card-border)",
+				borderRadius: "0.75rem",
+				padding: "1.5rem",
+				overflow: "hidden",
+				top: rect.top + "px",
+				left: rect.left + "px",
+				width: rect.width + "px",
+				height: rect.height + "px",
+			});
+
+			// Clone template content into expanded
+			const content = document.createElement("div");
+			content.style.opacity = "0";
+			content.appendChild(template.content.cloneNode(true));
+			expanded.appendChild(content);
+
+			modalContainer.appendChild(backdrop);
+			modalContainer.appendChild(expanded);
+
+			// Hide original card and lock background scroll
+			card.style.opacity = "0";
+			document.body.style.overflow = "hidden";
+
+			// Calculate target position (centered, max 640px wide)
+			const maxWidth = Math.min(640, window.innerWidth - 48);
+			const maxHeight = window.innerHeight - 96;
+			const targetLeft = (window.innerWidth - maxWidth) / 2;
+			const targetTop = 48;
+
+			// Animate backdrop
+			animate(backdrop, { opacity: [0, 1] }, { duration: 0.3 });
+
+			// Animate card expansion
+			animate(
+				expanded,
+				{
+					top: [rect.top + "px", targetTop + "px"],
+					left: [rect.left + "px", targetLeft + "px"],
+					width: [rect.width + "px", maxWidth + "px"],
+					height: [rect.height + "px", maxHeight + "px"],
+				},
+				{ duration: 0.4, easing: [0.4, 0, 0.2, 1] }
+			).then(() => {
+				// Allow scrolling and show content
+				expanded.style.overflowY = "auto";
+				expanded.style.height = "auto";
+				expanded.style.maxHeight = maxHeight + "px";
+				animate(content, { opacity: [0, 1] }, { duration: 0.2 });
+				isAnimating = false;
+			});
+
+			// Close handlers
+			function closeModal() {
+				if (isAnimating) return;
+				isAnimating = true;
+
+				const currentRect = card.getBoundingClientRect();
+
+				// Reset expanded for closing animation
+				expanded.style.overflowY = "hidden";
+				const expandedRect = expanded.getBoundingClientRect();
+				expanded.style.height = expandedRect.height + "px";
+
+				// Fade out content
+				animate(content, { opacity: 0 }, { duration: 0.15 });
+
+				// Fade out backdrop
+				animate(backdrop, { opacity: 0 }, { duration: 0.3 });
+
+				// Animate back to card position
+				animate(
+					expanded,
+					{
+						top: [expandedRect.top + "px", currentRect.top + "px"],
+						left: [expandedRect.left + "px", currentRect.left + "px"],
+						width: [expandedRect.width + "px", currentRect.width + "px"],
+						height: [expandedRect.height + "px", currentRect.height + "px"],
+					},
+					{ duration: 0.35, easing: [0.4, 0, 0.2, 1] }
+				).then(() => {
+					card.style.opacity = "";
+					document.body.style.overflow = "";
+					modalContainer.innerHTML = "";
+					isAnimating = false;
+				});
+
+				document.removeEventListener("keydown", onEscape);
+			}
+
+			backdrop.addEventListener("click", closeModal);
+			expanded.querySelector(".modal-close")?.addEventListener("click", closeModal);
+
+			function onEscape(e: KeyboardEvent) {
+				if (e.key === "Escape") closeModal();
+			}
+			document.addEventListener("keydown", onEscape);
+		}
+
+		cards.forEach((card) => {
+			card.addEventListener("click", (e) => {
+				// Don't open modal if clicking a link inside the card
+				if ((e.target as HTMLElement).closest("a")) return;
+
+				const index = parseInt(card.dataset.projectIndex ?? "0", 10);
+				openModal(card, index);
+			});
+		});
+	}
+
+	// Run on initial load and after Astro page transitions
+	setup();
+	document.addEventListener("astro:after-swap", setup);
+</script>

@@ -1,0 +1,32 @@
+---
+const skills = [
+	"Go", "TypeScript", "JavaScript",
+	"React", "Next.js", "Astro", "Node.js",
+	"PostgreSQL", "SQLite", "Docker", "Git",
+];
+---
+<section class="min-h-screen py-24 px-6 max-w-3xl mx-auto" transition:animate="slide">
+	<h2 class="text-3xl font-bold mb-8">About</h2>
+	<div class="space-y-4 text-lg leading-relaxed opacity-85">
+		<p>
+			I'm a full stack engineer who thrives on building things that work well — thoughtful APIs,
+			clean data models, and interfaces that feel right. Most of my work lives in Go and TypeScript,
+			and I care a lot about simplicity and reliability.
+		</p>
+		<p>
+			Before software, I studied music at university (Doctor of Musical Arts track), which taught me
+			how to practice deliberately, think in systems, and stay patient with complex problems.
+			That background gives me a perspective most engineers don't have.
+		</p>
+	</div>
+	<div class="mt-10">
+		<h3 class="text-sm font-medium tracking-wide uppercase text-muted mb-4">Tech I work with</h3>
+		<div class="flex flex-wrap gap-2">
+			{skills.map((skill) => (
+				<span class="bg-card border border-card-border px-3 py-1 rounded-full text-sm font-medium">
+					{skill}
+				</span>
+			))}
+		</div>
+	</div>
+</section>
